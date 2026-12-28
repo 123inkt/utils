@@ -11,12 +11,16 @@ use Stringable;
 
 use function array_diff_key;
 use function array_filter;
+use function array_first;
 use function array_flip;
+use function array_last;
 use function array_map;
+use function array_search;
 use function array_udiff;
 use function count;
 use function end;
 use function explode;
+use function function_exists;
 use function get_debug_type;
 use function is_array;
 use function is_object;
@@ -42,7 +46,7 @@ class Arrays
             throw new RuntimeException('Unable to obtain first item from array' . ($failureMessage === null ? '' : '. ' . $failureMessage));
         }
 
-        return reset($items);
+        return function_exists('array_first') ? array_first($items) : reset($items);
     }
 
     /**
@@ -57,7 +61,11 @@ class Arrays
     {
         $items = is_array($items) ? $items : iterator_to_array($items);
 
-        return count($items) === 0 ? null : reset($items);
+        if (count($items) === 0) {
+            return null;
+        }
+
+        return function_exists('array_first') ? array_first($items) : reset($items);
     }
 
     /**
@@ -75,7 +83,7 @@ class Arrays
             throw new RuntimeException('Unable to obtain last item from array' . ($failureMessage === null ? '' : '. ' . $failureMessage));
         }
 
-        return end($items);
+        return function_exists('array_last') ? array_last($items) : end($items);
     }
 
     /**
@@ -90,7 +98,11 @@ class Arrays
     {
         $items = is_array($items) ? $items : iterator_to_array($items);
 
-        return count($items) === 0 ? null : end($items);
+        if (count($items) === 0) {
+            return null;
+        }
+
+        return function_exists('array_last') ? array_last($items) : end($items);
     }
 
     /**
@@ -402,6 +414,10 @@ class Arrays
      */
     public static function search(iterable $items, mixed $needle): int|string|false
     {
+        if ($needle instanceof EquatableInterface === false && is_array($items)) {
+            return array_search($needle, $items, true);
+        }
+
         foreach ($items as $key => $value) {
             if ($value === $needle || ($needle instanceof EquatableInterface && $needle->equalsTo($value))) {
                 return $key;

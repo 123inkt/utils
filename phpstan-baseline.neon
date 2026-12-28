@@ -13,6 +13,20 @@ parameters:
 			path: src/Arrays.php
 
 		-
+			message: '#^Used function array_first not found\.$#'
+			identifier: function.notFound
+			reportUnmatched: false
+			count: 1
+			path: src/Arrays.php
+
+		-
+			message: '#^Used function array_last not found\.$#'
+			identifier: function.notFound
+			reportUnmatched: false
+			count: 1
+			path: src/Arrays.php
+
+		-
 			message: '#^Doing instanceof PHPStan\\Type\\ArrayType is error\-prone and deprecated\. Use Type\:\:isArray\(\) or Type\:\:getArrays\(\) instead\.$#'
 			identifier: phpstanApi.instanceofType
 			count: 1
