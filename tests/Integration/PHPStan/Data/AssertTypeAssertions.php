@@ -30,6 +30,9 @@ class AssertTypeAssertions
         assertType("*NEVER*", $value);
     }
 
+    /**
+     * @phpstan-impure
+     */
     private function getType(): bool|int|float|string|array|null
     {
         return true;
