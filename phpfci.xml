@@ -4,6 +4,6 @@
         min-coverage="100"
 >
     <custom-coverage>
-        <file path="src/PHPStan/Lib/TypeNarrower.php" min="93"/>
+        <file path="src/PHPStan/Lib/TypeNarrower.php" min="94"/>
     </custom-coverage>
 </phpfci>
