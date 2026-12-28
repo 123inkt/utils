@@ -117,12 +117,6 @@ parameters:
 			path: tests/Unit/AssertIntegerTest.php
 
 		-
-			message: '#^Return type of call to static method DR\\Utils\\Assert\:\:classString\(\) contains unresolvable type\.$#'
-			identifier: staticMethod.unresolvableReturnType
-			count: 1
-			path: tests/Unit/AssertTest.php
-
-		-
 			message: '#^Return type of call to static method DR\\Utils\\Assert\:\:inArray\(\) contains unresolvable type\.$#'
 			identifier: staticMethod.unresolvableReturnType
 			count: 1
