@@ -189,6 +189,24 @@ class Assert
     }
 
     /**
+     * Assert value is int or null
+     * @template       T
+     * @phpstan-assert int|null $value
+     *
+     * @param T|null        $value
+     *
+     * @return (T&int)|null
+     */
+    public static function integerOrNull(mixed $value, ?string $message = null): ?int
+    {
+        if ($value !== null && is_int($value) === false) {
+            throw ExceptionFactory::createException('an int or null', $value, $message);
+        }
+
+        return $value;
+    }
+
+    /**
      * Assert value is positive-int. Value > 0
      * @template       T
      * @phpstan-assert positive-int $value
@@ -310,6 +328,24 @@ class Assert
     {
         if (is_string($value) === false) {
             throw ExceptionFactory::createException('a string', $value, $message);
+        }
+
+        return $value;
+    }
+
+    /**
+     * Assert value is a string or null
+     * @template       T
+     * @phpstan-assert string|null $value
+     *
+     * @param T|null        $value
+     *
+     * @return (T&string)|null
+     */
+    public static function stringOrNull(mixed $value, ?string $message = null): ?string
+    {
+        if ($value !== null && is_string($value) === false) {
+            throw ExceptionFactory::createException('a string or null', $value, $message);
         }
 
         return $value;

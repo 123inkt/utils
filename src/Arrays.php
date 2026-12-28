@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace DR\Utils;
 
 use BackedEnum;
+use DR\Utils\PHPStan\Extension\ArraysFlattenReturnExtension;
 use InvalidArgumentException;
 use JsonException;
 use RuntimeException;
@@ -315,12 +316,14 @@ class Arrays
                 $result[$key === $fromKey ? $toKey : $key] = $value;
             }
 
+            /** @phpstan-var array<K, T> */
             return $result;
         }
 
         $items[$toKey] = $items[$fromKey];
         unset($items[$fromKey]);
 
+        /** @phpstan-var array<K, T> */
         return $items;
     }
 
@@ -391,6 +394,18 @@ class Arrays
     public static function removeNull(array $items): array
     {
         return array_filter($items, static fn($element) => $element !== null);
+    }
+
+    /**
+     * Convert an array of numeric values to a list of integers.
+     *
+     * @param array<array-key, mixed> $values
+     *
+     * @return list<int>
+     */
+    public static function toIntList(array $values): array
+    {
+        return array_values(array_map(static fn(mixed $value): int => (int)Assert::numeric($value), $values));
     }
 
     /**
@@ -563,9 +578,11 @@ class Arrays
     }
 
     /**
-     * @param mixed[] $array
+     * @template T
      *
-     * @return mixed[]
+     * @param array<array-key, T> $array Array to flatten, values may themselves be nested arrays.
+     *
+     * @return list<T> The precise item type is resolved by {@see ArraysFlattenReturnExtension}.
      */
     public static function flatten(array $array): array
     {
